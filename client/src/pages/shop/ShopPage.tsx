@@ -1,22 +1,19 @@
-import { useLocation } from "react-router-dom";
-import ShopHeader from "@/components/shop/Header/ShopHeader";
+import { useOutletContext } from "react-router-dom";
 import ProductFilters from "@/components/shop/ProductFilters";
 import ProductGrid from "@/components/shop/ProductGrid";
 import SortDropdown from "@/components/shop/SortDropdown";
-import ShopFooter from "@/components/shop/Footer/ShopFooter";
 import useShopProducts from "./useShopProducts";
+import type { ShopOutletContext } from "./ShopLayout";
 
 const ShopPage = () => {
-  const { search: locationSearch } = useLocation();
+  const { search } = useOutletContext<ShopOutletContext>();
   const {
-    search, sort, filters, loading, error, products, visibleCount,
-    updateSearch, updateFilters, updateSort, showMore,
-  } = useShopProducts(new URLSearchParams(locationSearch).get("search") ?? "");
+    sort, filters, loading, error, products, visibleCount,
+    updateFilters, updateSort, showMore,
+  } = useShopProducts(search);
 
   return (
-    <div className="shop-page">
-      <ShopHeader search={search} onSearchChange={updateSearch} />
-      <main className="shop-page-main">
+    <main className="shop-page-main">
         <nav aria-label="Breadcrumb" className="shop-page-breadcrumb">
           Home <span className="shop-page-breadcrumb-separator">/</span> <span aria-current="page">Shop</span>
         </nav>
@@ -58,9 +55,7 @@ const ShopPage = () => {
             )}
           </section>
         </div>
-      </main>
-      <ShopFooter />
-    </div>
+    </main>
   );
 };
 

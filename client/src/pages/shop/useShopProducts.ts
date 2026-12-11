@@ -11,10 +11,9 @@ interface ShopResult {
   error: string | null;
 }
 
-const useShopProducts = (initialSearch = "") => {
-  const [search, setSearch] = useState(initialSearch);
+const useShopProducts = (search: string) => {
   const [sort, setSort] = useState("featured");
-  const [visibleCount, setVisibleCount] = useState(PRODUCTS_PER_BATCH);
+  const [pagination, setPagination] = useState({ search, count: PRODUCTS_PER_BATCH });
   const [result, setResult] = useState<ShopResult | null>(null);
   const [filters, setFilters] = useState<ShopFilterState>({
     categories: [],
@@ -23,7 +22,12 @@ const useShopProducts = (initialSearch = "") => {
     inStockOnly: false,
   });
 
+  if (pagination.search !== search) {
+    setPagination({ search, count: PRODUCTS_PER_BATCH });
+  }
+
   const queryKey = JSON.stringify({ search, sort, filters });
+  const visibleCount = pagination.search === search ? pagination.count : PRODUCTS_PER_BATCH;
   const loading = result?.queryKey !== queryKey;
   const error = loading ? null : result.error;
   const products = loading ? [] : result.products;
@@ -46,32 +50,25 @@ const useShopProducts = (initialSearch = "") => {
     };
   }, [search, sort, filters, queryKey]);
 
-  const updateSearch = (value: string) => {
-    setSearch(value);
-    setVisibleCount(PRODUCTS_PER_BATCH);
-  };
-
   const updateFilters = (value: ShopFilterState) => {
     setFilters(value);
-    setVisibleCount(PRODUCTS_PER_BATCH);
+    setPagination({ search, count: PRODUCTS_PER_BATCH });
   };
 
   const updateSort = (value: string) => {
     setSort(value);
-    setVisibleCount(PRODUCTS_PER_BATCH);
+    setPagination({ search, count: PRODUCTS_PER_BATCH });
   };
 
-  const showMore = () => setVisibleCount((count) => count + PRODUCTS_PER_BATCH);
+  const showMore = () => setPagination({ search, count: visibleCount + PRODUCTS_PER_BATCH });
 
   return {
-    search,
     sort,
     filters,
     loading,
     error,
     products,
     visibleCount,
-    updateSearch,
     updateFilters,
     updateSort,
     showMore,

@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import ShopHeader from "@/components/shop/Header/ShopHeader";
-import ShopFooter from "@/components/shop/Footer/ShopFooter";
+import { Link, useParams } from "react-router-dom";
 import ProductGallery from "@/components/shop/ProductDetails/ProductGallery";
 import ProductInfo from "@/components/shop/ProductDetails/ProductInfo";
 import ProductAccordion from "@/components/shop/ProductDetails/ProductAccordion";
@@ -15,8 +13,6 @@ interface ProductResult {
 
 const ProductDetailsPage = () => {
   const { id = "" } = useParams();
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
   const [result, setResult] = useState<ProductResult | null>(null);
   const loading = result?.id !== id;
   const product = loading ? null : result.product;
@@ -43,13 +39,7 @@ const ProductDetailsPage = () => {
   }, [id]);
 
   return (
-    <div className="shop-details-page">
-      <ShopHeader
-        search={search}
-        onSearchChange={setSearch}
-        onSearchSubmit={(value) => navigate(`/shop?${new URLSearchParams({ search: value })}`)}
-      />
-      <main className="shop-details-main">
+    <main className="shop-details-main">
         <nav aria-label="Breadcrumb" className="shop-details-breadcrumb">
           Home <span className="shop-details-breadcrumb-separator">/</span>
           <Link to="/shop" className="shop-details-breadcrumb-link">Shop</Link>
@@ -72,9 +62,7 @@ const ProductDetailsPage = () => {
             <Link to="/shop" className="shop-details-return-link">Return to shop</Link>
           </div>
         )}
-      </main>
-      <ShopFooter />
-    </div>
+    </main>
   );
 };
 

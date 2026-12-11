@@ -5,9 +5,10 @@ interface ShopHeaderProps {
   search: string;
   onSearchChange: (value: string) => void;
   onSearchSubmit?: (value: string) => void;
+  cartQuantity: number;
 }
 
-const ShopHeader = ({ search, onSearchChange, onSearchSubmit }: ShopHeaderProps) => (
+const ShopHeader = ({ search, onSearchChange, onSearchSubmit, cartQuantity }: ShopHeaderProps) => (
   <header className="shop-header">
     <div className="shop-header-content">
       <Link to="/shop" className="shop-header-brand">
@@ -49,7 +50,7 @@ const ShopHeader = ({ search, onSearchChange, onSearchSubmit }: ShopHeaderProps)
         <span aria-hidden="true" className="shop-header-divider" />
         <button type="button" disabled title="Cart is not available yet" className="shop-header-action">
           <ShoppingCart aria-hidden="true" size={23} />
-          <span>Cart (0)</span>
+          <span>Cart ({cartQuantity})</span>
         </button>
       </div>
     </div>

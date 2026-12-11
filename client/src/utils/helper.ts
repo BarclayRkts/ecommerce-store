@@ -6,4 +6,10 @@ const getImageUrl = (image: string | null) => {
   return `${API_BASE}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
-export { getImageUrl };
+const getCookie = (name: string) => {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop()?.split(";").shift();
+};
+
+export { getImageUrl, getCookie };
