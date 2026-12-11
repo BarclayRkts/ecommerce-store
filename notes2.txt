@@ -1,0 +1,39 @@
+18 Admin Products
+↓
+02 Shop
+↓
+04 Product Detail
+↓
+05 Cart
+↓
+06 Checkout
+↓
+08 Order Confirmation
+
+Page	URL
+Home	/
+Shop / Category	/shop
+Category Filter	/shop?category=mugs
+Search Results	/search?q=ceramic
+Product Detail	/products/:id
+Cart	/cart
+Checkout	/checkout
+Payment	/payment
+Order Confirmation	/order-confirmation/:orderId
+Sign In	/signin
+Create Account	/register
+Password Reset	/forgot-password
+My Account	/account
+Order History	/account/orders
+Order Details	/account/orders/:orderId
+Help / Contact	/contact
+Store Policies	/policies
+
+Page        URL
+Dashboard	/admin
+Products	/admin/products
+Add Product	/admin/products/new
+Edit Product	/admin/products/:id/edit
+Orders	/admin/orders
+Customers	/admin/customers
+Categories	/admin/categories

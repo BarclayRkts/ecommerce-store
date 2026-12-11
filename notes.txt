@@ -1,0 +1,20 @@
+1	Product Detail	Core of the business. Everything revolves around viewing a product and purchasing it.
+2	Shop / Category	Lets users browse products.
+3	Home	Mostly marketing and featured products. Easy once product cards exist.
+4	Cart	First piece of purchasing functionality.
+5	Checkout	Collect shipping information.
+6	Order Confirmation	Finishes the purchase flow.
+7	Sign In	User accounts.
+8	Create Account	User registration.
+9	My Account	Profile management.
+10	Order History	Customer order tracking.
+11	Order Details	Drill into a specific order.
+12	Search Results	Alternative way to find products.
+13	Password Reset	Authentication enhancement.
+14	Help / Contact	Static content.
+15	Policies	Static content.
+16	404 Page	Low priority.
+17	Admin Products	Start administration area.
+18	Admin Product Editor	Product management.
+19	Admin Orders	Order fulfillment.
+20	Payment Page	Last, because you can simulate payment until everything else works.
