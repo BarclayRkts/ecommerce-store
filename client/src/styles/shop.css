@@ -153,8 +153,23 @@
   .shop-product-info-purchase {
     @apply mt-3 flex flex-wrap gap-4;
   }
-  .shop-product-info-message {
-    @apply mt-2 text-sm text-[#505761];
+  .shop-cart-banner {
+    @apply mt-4 flex items-center gap-3 rounded-md border px-4 py-3 text-sm shadow-sm;
+  }
+  .shop-cart-banner svg:first-child {
+    @apply shrink-0;
+  }
+  .shop-cart-banner button {
+    @apply ml-auto shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#204c32];
+  }
+  .shop-cart-banner-success {
+    @apply border-[#a9c8b2] bg-[#edf6ef] text-[#173c27];
+  }
+  .shop-cart-banner-warning {
+    @apply border-[#e7d4a0] bg-[#fff8e6] text-[#624b12];
+  }
+  .shop-cart-banner-error {
+    @apply border-[#e5b8b8] bg-[#fff0f0] text-[#8c2525];
   }
 
   /* components/shop/ProductDetails/ProductPrice.tsx */
