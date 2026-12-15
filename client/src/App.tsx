@@ -5,6 +5,7 @@ import ProductsPage from "./pages/admin/ProductsPage";
 import ProductFormPage from "./pages/admin/ProductFormPage";
 import OrdersPage from "./pages/admin/OrdersPage";
 import AdminSectionPage from "./pages/admin/AdminSectionPage";
+import HomePage from "./pages/shop/HomePage";
 import ShopPage from "./pages/shop/ShopPage";
 import ProductDetailsPage from "./pages/shop/ProductDetailsPage";
 import ShopLayout from "./pages/shop/ShopLayout";
@@ -19,8 +20,8 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/admin/products" replace />} />
         <Route element={<CartProvider><ShopLayout /></CartProvider>}>
+          <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route
@@ -58,7 +59,7 @@ const App = () => {
             />
           }
         />
-        <Route path="*" element={<Navigate to="/admin/products" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

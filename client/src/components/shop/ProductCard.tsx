@@ -34,7 +34,7 @@ const ProductCard = ({ product }: { product: ShopProduct }) => {
       )}
       <div className="shop-product-card-content">
         <h3 className="shop-product-card-name">{product.name}</h3>
-        <p className="shop-product-card-price">${product.price}</p>
+        <p className="shop-product-card-price">${product.price.toFixed(2)}</p>
       </div>
       </Link>
     </article>
