@@ -54,7 +54,7 @@ const ProductDetailsPage = () => {
               <ProductInfo key={`info-${product.id}`} product={product} />
             </div>
             <ProductAccordion description={product.description} />
-            <p className="shop-details-preview-note">Cart and shipping information are not connected yet.</p>
+            <p className="shop-details-preview-note">Cart quantity changes, removal, and checkout are not connected yet.</p>
           </>
         ) : (
           <div className="shop-details-unavailable" role="alert">

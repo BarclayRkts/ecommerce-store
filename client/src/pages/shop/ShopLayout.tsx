@@ -2,20 +2,16 @@ import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import ShopHeader from "@/components/shop/Header/ShopHeader";
 import ShopFooter from "@/components/shop/Footer/ShopFooter";
+import { useCart } from "@/context/CartContext";
 
 export interface ShopOutletContext {
   search: string;
-  setCartQuantity: (qty: number) => void;
 }
 
-interface ShopLayoutProps {
-  cartQuantity: number;
-  setCartQuantity: (qty: number) => void;
-}
-
-const ShopLayout = ({ cartQuantity, setCartQuantity }: ShopLayoutProps) => {
+const ShopLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { summary, error } = useCart();
   const [searchState, setSearchState] = useState({
     pathname: location.pathname,
     query: location.search,
@@ -39,9 +35,9 @@ const ShopLayout = ({ cartQuantity, setCartQuantity }: ShopLayoutProps) => {
             navigate(`/shop?${new URLSearchParams({ search: value })}`);
           }
         }}
-        cartQuantity={cartQuantity}
+        cartQuantity={error ? null : summary?.qty ?? null}
       />
-      <Outlet context={{ search, setCartQuantity } satisfies ShopOutletContext} />
+      <Outlet context={{ search } satisfies ShopOutletContext} />
       <ShopFooter />
     </div>
   );
