@@ -38,7 +38,7 @@ try {
 } catch (error) {
     console.error("Login error:", error);
     throw error;
-}
+    }
 }
 
 const logout = async () => {
@@ -56,8 +56,42 @@ try {
 } catch (error) {
     console.error("Logout error:", error);
     throw error;
-}
+    }
 }
 
-export { getCsrfToken, login, logout };
+const register = async (
+    username: string, 
+    email: string, 
+    password: string) => {
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/users/register/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCookie("csrftoken") || "",
+        },
+        credentials: "include",
+        body: JSON.stringify({ username, email, password }),
+        });
+
+        if (!response.ok) {
+        if (response.status >= 500) {
+            throw new Error("Registration is temporarily unavailable. Please try again.");
+        }
+        const data: unknown = await response.json();
+        if (typeof data === "object" && data !== null && "error" in data && typeof data.error === "string") {
+            throw new Error(data.error);
+        }
+        throw new Error(`Registration failed (${response.status}).`);
+        }
+
+        return { ok: true };
+    } catch (error) {
+        console.error("Registration error:", error);
+        throw error;
+    }
+}
+
+export { getCsrfToken, login, logout, register };
 

@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useEffect } from "react";
 import { getCsrfToken } from "../src/services/auth/authApi";
+import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
 import ProductsPage from "./pages/admin/ProductsPage";
 import ProductFormPage from "./pages/admin/ProductFormPage";
 import OrdersPage from "./pages/admin/OrdersPage";
@@ -20,6 +22,13 @@ const App = () => {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/login"
+          element={
+            <LoginPage />
+          }
+        />
+        <Route path="/register" element={<RegisterPage />} />
         <Route element={<CartProvider><ShopLayout /></CartProvider>}>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />

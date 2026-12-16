@@ -42,7 +42,13 @@
     @apply ml-auto flex items-center gap-4 text-sm text-[#161c1a] sm:gap-6;
   }
   .shop-header-action {
-    @apply flex items-center gap-2 whitespace-nowrap;
+    @apply flex items-center gap-2 whitespace-nowrap hover:text-[#204c32] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#204c32] disabled:cursor-wait disabled:opacity-50;
+  }
+  .shop-header-logout {
+    @apply cursor-pointer rounded-md px-2 py-1 transition-colors hover:bg-[#e2eee5] hover:text-[#173c27] disabled:hover:bg-transparent;
+  }
+  .shop-header-error {
+    @apply mx-auto max-w-[1440px] px-5 pb-3 text-sm text-[#a12a2a] sm:px-8 lg:px-11;
   }
   .shop-header-divider {
     @apply h-5 border-l border-[#dfd0c0];
@@ -532,5 +538,52 @@
   }
   .cart-error {
     @apply space-y-3 text-[#a12a2a];
+  }
+
+  /* components/auth/LoginForm.tsx */
+  .auth-login-page {
+    @apply flex min-h-screen items-center justify-center bg-[#faf7f3] px-5 py-10;
+  }
+  .auth-login-form {
+    @apply mx-auto w-full max-w-md space-y-5 rounded-xl border border-[#e2d6c9] bg-[#fffdfa] p-6 shadow-sm sm:p-8;
+  }
+  .auth-login-heading p {
+    @apply text-sm font-semibold uppercase tracking-wide text-[#56715d];
+  }
+  .auth-login-heading h1 {
+    @apply mt-2 font-serif text-3xl font-bold tracking-tight text-[#14241b];
+  }
+  .auth-login-heading span {
+    @apply mt-2 block text-sm text-[#555b5d];
+  }
+  .auth-login-fields {
+    @apply space-y-4;
+  }
+  .auth-login-field {
+    @apply flex flex-col gap-2;
+  }
+  .auth-login-field label {
+    @apply text-sm font-semibold text-[#242a29];
+  }
+  .auth-login-input {
+    @apply h-11 rounded-md border-[#d6c9ba] bg-white px-3 text-sm focus-visible:border-[#204c32] focus-visible:ring-[#204c32]/20;
+  }
+  .auth-login-remember {
+    @apply flex items-center gap-2 text-sm text-[#444c4c];
+  }
+  .auth-login-remember input {
+    @apply size-4 accent-[#204c32];
+  }
+  .auth-login-submit {
+    @apply h-11 w-full rounded-md bg-[#204c32] px-4 text-base font-semibold text-white hover:bg-[#173c27] focus-visible:ring-[#204c32]/30;
+  }
+  .auth-login-notice {
+    @apply rounded-md border border-[#dfd0c0] bg-[#f7f1e8] px-3 py-2 text-sm text-[#444c4c];
+  }
+  .auth-register-prompt {
+    @apply space-y-3 border-t border-[#e2d6c9] pt-5 text-center text-sm text-[#555b5d];
+  }
+  .auth-secondary-button {
+    @apply flex h-11 w-full items-center justify-center rounded-md border border-[#204c32] px-4 font-semibold text-[#204c32] transition-colors hover:bg-[#edf6ef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#204c32];
   }
 }

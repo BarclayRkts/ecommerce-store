@@ -1,5 +1,8 @@
-import { Search, ShoppingCart, UserRound } from "lucide-react";
+import { LogOut, Search, ShoppingCart, UserRound } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useCart } from "@/context/CartContext";
+import { logout } from "@/services/auth/authApi";
 
 interface ShopHeaderProps {
   search: string;
@@ -10,6 +13,39 @@ interface ShopHeaderProps {
 
 const ShopHeader = ({ search, onSearchChange, onSearchSubmit, cartQuantity }: ShopHeaderProps) => {
   const location = useLocation();
+  const { refreshCart } = useCart();
+  const [username, setUsername] = useState(() => localStorage.getItem("username"));
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  useEffect(() => {
+    const syncUsername = (event: StorageEvent) => {
+      if (event.key === "username" || event.key === null) {
+        setUsername(localStorage.getItem("username"));
+        void refreshCart();
+      }
+    };
+    window.addEventListener("storage", syncUsername);
+    return () => window.removeEventListener("storage", syncUsername);
+  }, [refreshCart]);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    setLogoutError("");
+    try {
+      if (!await logout()) throw new Error("Logout request failed.");
+      localStorage.removeItem("username");
+      setUsername(null);
+      if (!await refreshCart()) {
+        setLogoutError("You are logged out, but your cart could not be refreshed.");
+      }
+    } catch (error) {
+      console.error("Error logging out:", error);
+      setLogoutError("Unable to log out. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   return (
     <header className="shop-header">
@@ -46,10 +82,17 @@ const ShopHeader = ({ search, onSearchChange, onSearchSubmit, cartQuantity }: Sh
         </form>
 
         <div className="shop-header-actions">
-          <button type="button" disabled title="Account is not available yet" className="shop-header-action">
-            <UserRound aria-hidden="true" size={21} />
-            <span>Account</span>
-          </button>
+          {username ? (
+            <button type="button" className="shop-header-action shop-header-logout" disabled={loggingOut} onClick={() => { void handleLogout(); }}>
+              <LogOut aria-hidden="true" size={21} />
+              <span>{loggingOut ? "Logging out..." : "Log out"}</span>
+            </button>
+          ) : (
+            <Link to="/login" className="shop-header-action">
+              <UserRound aria-hidden="true" size={21} />
+              <span>Log in</span>
+            </Link>
+          )}
           <span aria-hidden="true" className="shop-header-divider" />
           <Link to="/cart" className="shop-header-action">
             <ShoppingCart aria-hidden="true" size={23} />
@@ -57,6 +100,7 @@ const ShopHeader = ({ search, onSearchChange, onSearchSubmit, cartQuantity }: Sh
           </Link>
         </div>
       </div>
+      {logoutError && <p role="alert" className="shop-header-error">{logoutError}</p>}
     </header>
   );
 };
